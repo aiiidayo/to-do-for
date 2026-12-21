@@ -1,9 +1,10 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My ToDo & Study</title>
+  <title>My Little Sky Planner</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -16,45 +17,56 @@
         <h1>My ToDo <span>♡</span></h1>
         <p class="header-message">今日も少しずつ頑張ろう！</p>
       </div>
-      <img class="app-icon" src="image/todo.svg" alt="空と雲のイラスト">
+      <div class="header-cloud">☁</div>
     </header>
 
-    <section class="today-panel" aria-live="polite">
+    <!-- 大きな空の時計 -->
+    <section class="today-panel">
       <div class="today-panel-top">
-        <p class="sub-title">TODAY'S SKY SCHEDULE</p>
+        <p class="sky-caption">TODAY'S SKY SCHEDULE</p>
         <p id="current-date" class="current-date"></p>
       </div>
-      <div class="sky-clock-wrap" aria-label="現在時刻">
-        <span class="sky-sun" aria-hidden="true"></span>
-        <span class="sky-cloud sky-cloud-one" aria-hidden="true"></span>
-        <span class="sky-cloud sky-cloud-two" aria-hidden="true"></span>
-        <span class="sky-bird sky-bird-one" aria-hidden="true">⌁</span>
-        <span class="sky-bird sky-bird-two" aria-hidden="true">⌁</span>
-        <span class="sky-star sky-star-one" aria-hidden="true">✦</span>
-        <span class="sky-star sky-star-two" aria-hidden="true">✧</span>
-        <p id="current-time" class="current-time">--:--:--</p>
+
+      <div class="sky-clock-wrap">
+        <div class="sun"></div>
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+        <div class="cloud cloud-three"></div>
+        <span class="bird bird-one">⌁</span>
+        <span class="bird bird-two">⌁</span>
+        <span class="star star-one">✦</span>
+        <span class="star star-two">✧</span>
+
+        <p id="current-time" class="current-time">00:00:00</p>
       </div>
-      <p id="current-task-label" class="current-task-label">今やること</p>
-      <h2 id="current-task" class="current-task">予定を登録しよう！</h2>
-      <p id="current-task-time" class="current-task-time">予定を追加すると、ここに表示されます。</p>
+
+      <div class="current-task-area">
+        <p id="current-task-label">今やること</p>
+        <h2 id="current-task">予定はありません ☁</h2>
+        <p id="current-task-time">
+          今日の予定を追加すると、ここに表示されます。
+        </p>
+      </div>
     </section>
 
+    <!-- ToDoの件数 -->
     <section class="summary">
       <div class="summary-card">
-        <span class="summary-label">やること</span>
-        <p><span id="remaining-count">0</span><small> 件</small></p>
-        <span class="summary-icon">✿</span>
+        <span>やること</span>
+        <p><strong id="remaining-count">0</strong> 件</p>
       </div>
-
-      <div class="summary-card completed-card">
-        <span class="summary-label">完了した数</span>
-        <p><span id="completed-count">0</span><small> 件</small></p>
-        <span class="summary-icon">♡</span>
+      <div class="summary-card">
+        <span>完了した数</span>
+        <p><strong id="completed-count">0</strong> 件</p>
       </div>
     </section>
 
-    <section class="input-card">
-      <h2>新しいToDoを追加</h2>
+    <!-- ToDo追加 -->
+    <section class="panel input-card">
+      <div class="section-heading">
+        <p class="section-caption">ADD YOUR PLAN</p>
+        <h2>新しい予定を追加 ☁</h2>
+      </div>
 
       <form id="todo-form" class="todo-form">
         <label for="todo-input">やること</label>
@@ -62,151 +74,62 @@
           id="todo-input"
           type="text"
           maxlength="100"
-          placeholder="やることを入力..."
+          placeholder="例：数学の問題集を進める"
           required
         >
 
         <label for="deadline-input">予定日</label>
-        <input id="deadline-input" type="date">
+        <input id="deadline-input" type="date" required>
 
-        <label for="todo-time">開始時刻</label>
-        <input id="todo-time" type="time">
+        <div class="time-fields">
+          <div>
+            <label for="todo-time">開始時間</label>
+            <input id="todo-time" type="time">
+          </div>
+          <div>
+            <label for="todo-end-time">終了時間</label>
+            <input id="todo-end-time" type="time">
+          </div>
+        </div>
 
-        <label for="todo-end-time">終了時刻</label>
-        <input id="todo-end-time" type="time">
-
-        <button type="submit">＋ 追加する</button>
+        <button type="submit" class="add-button">
+          ＋ 予定を追加する
+        </button>
       </form>
     </section>
 
-    <section class="todo-section">
+    <!-- 今日のスケジュール -->
+    <section class="panel schedule-section">
       <div class="section-heading">
-        <div>
-          <p class="sub-title">MY SCHEDULE</p>
-          <h2>ToDoリスト <span>♡</span></h2>
-        </div>
+        <p class="section-caption">TODAY'S PLAN</p>
+        <h2>今日のスケジュール ☀</h2>
+      </div>
+
+      <div id="schedule-list" class="schedule-list"></div>
+
+      <p id="schedule-empty" class="empty-message">
+        まだ今日の予定はありません ☁
+      </p>
+    </section>
+
+    <!-- ToDoリスト -->
+    <section class="panel todo-section">
+      <div class="section-heading">
+        <p class="section-caption">MY TO DO LIST</p>
+        <h2>ToDoリスト ♡</h2>
       </div>
 
       <ul id="todo-list" class="todo-list"></ul>
 
       <p id="empty-message" class="empty-message">
-        ✿ まだToDoはありません。<br>
+        まだToDoはありません。<br>
         新しい予定を追加してみよう！
       </p>
     </section>
 
-    <section class="study-section">
-      <div class="section-heading">
-        <div>
-          <p class="sub-title">MY STUDY TIME</p>
-          <h2>勉強記録 <span>✿</span></h2>
-        </div>
-      </div>
-
-      <div class="study-summary">
-        <div class="study-summary-card">
-          <span>今日の勉強時間</span>
-          <p id="today-study-time">0分</p>
-        </div>
-
-        <div class="study-summary-card">
-          <span>合計勉強時間</span>
-          <p id="total-study-time">0分</p>
-        </div>
-      </div>
-
-      <div class="subject-summary">
-        <h3>教科別の勉強時間 ♡</h3>
-        <div id="subject-study-summary" class="subject-summary-grid"></div>
-      </div>
-
-      <div class="input-card timer-card">
-        <h2>勉強タイマー ⏱</h2>
-        <p class="timer-description">
-          教科を選んでスタート！勉強時間は終了時に自動で記録されるよ。
-        </p>
-
-        <label for="timer-subject">教科</label>
-        <select id="timer-subject" class="subject-select">
-          <option value="国語">国語</option>
-          <option value="数学">数学</option>
-          <option value="英語">英語</option>
-          <option value="社会">社会</option>
-          <option value="理科">理科</option>
-          <option value="その他">その他</option>
-        </select>
-
-        <div id="timer-display" class="timer-display" role="timer">
-          00:00:00
-        </div>
-
-        <p id="timer-status" class="timer-status" aria-live="polite">
-          勉強を始めよう！
-        </p>
-
-        <div class="timer-buttons">
-          <button id="timer-start-button" type="button">▶ スタート</button>
-          <button id="timer-pause-button" type="button" hidden>Ⅱ 一時停止</button>
-          <button id="timer-resume-button" type="button" hidden>▶ 再開</button>
-          <button id="timer-finish-button" type="button" hidden>■ 終了して記録</button>
-        </div>
-      </div>
-
-      <div class="input-card study-input-card">
-        <h2>勉強時間を手動で記録 ♡</h2>
-
-        <form id="study-form" class="study-form">
-          <label for="study-subject">教科</label>
-          <select id="study-subject" required>
-            <option value="">教科を選択してください</option>
-            <option value="国語">国語</option>
-            <option value="数学">数学</option>
-            <option value="英語">英語</option>
-            <option value="社会">社会</option>
-            <option value="理科">理科</option>
-            <option value="その他">その他</option>
-          </select>
-
-          <label for="study-minutes">勉強した時間（分）</label>
-          <input id="study-minutes" type="number" min="1" max="1440" placeholder="例：60" required>
-
-          <label for="study-date">勉強した日</label>
-          <input id="study-date" type="date" required>
-
-          <label for="study-memo">勉強した内容（任意）</label>
-          <textarea id="study-memo" rows="3" maxlength="200" placeholder="例：数学の問題集を10ページ進めた！"></textarea>
-
-          <button type="submit">＋ 勉強を記録する</button>
-        </form>
-      </div>
-
-      <div class="study-history">
-        <h3>これまでの勉強記録 ♡</h3>
-
-        <div class="weekly-chart-card">
-          <div class="weekly-chart-heading">
-            <button id="prev-week-button" class="week-change-button" type="button" aria-label="前の週">‹</button>
-            <p id="week-label" class="week-label">今週</p>
-            <button id="next-week-button" class="week-change-button" type="button" aria-label="次の週">›</button>
-          </div>
-
-          <p id="weekly-total" class="weekly-total">1週間の合計：0分</p>
-          <div id="weekly-chart" class="weekly-chart" role="img" aria-label="曜日ごと・教科ごとの勉強時間を表す棒グラフ"></div>
-          <div id="weekly-chart-legend" class="weekly-chart-legend"></div>
-        </div>
-
-        <ul id="study-list" class="study-list"></ul>
-
-        <p id="study-empty-message" class="empty-message">
-          ✿ まだ勉強記録はありません。<br>
-          最初の記録を追加してみよう！
-        </p>
-      </div>
-    </section>
-
     <footer>
-      <p>♡ Little by little, every day ♡</p>
-      <p>データはこのブラウザに保存されます。</p>
+      <p>☁ Little by little, every day ☁</p>
+      <p>予定はこのブラウザに保存されます。</p>
     </footer>
 
   </main>
