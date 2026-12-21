@@ -13,34 +13,35 @@
 
     <header class="app-header">
       <div>
-        <p class="sub-title">MY LITTLE PLANNER</p>
-        <h1>My ToDo <span>♡</span></h1>
-        <p class="header-message">今日も少しずつ頑張ろう！</p>
+        <p class="eyebrow">MY LITTLE PLANNER</p>
+        <h1>My ToDo</h1>
+        <p class="header-message">今日も自分のペースで頑張ろう！</p>
       </div>
-      <div class="header-cloud">☁</div>
+      <div class="header-decoration" aria-hidden="true">☁</div>
     </header>
 
     <!-- 大きな空の時計 -->
-    <section class="today-panel">
-      <div class="today-panel-top">
+    <section class="sky-panel">
+      <div class="sky-top">
         <p class="sky-caption">TODAY'S SKY SCHEDULE</p>
         <p id="current-date" class="current-date"></p>
       </div>
 
-      <div class="sky-clock-wrap">
-        <div class="sun"></div>
-        <div class="cloud cloud-one"></div>
-        <div class="cloud cloud-two"></div>
-        <div class="cloud cloud-three"></div>
-        <span class="bird bird-one">⌁</span>
-        <span class="bird bird-two">⌁</span>
-        <span class="star star-one">✦</span>
-        <span class="star star-two">✧</span>
-
-        <p id="current-time" class="current-time">00:00:00</p>
+      <div class="clock-scene">
+        <span class="sun" aria-hidden="true"></span>
+        <span class="cloud cloud-a" aria-hidden="true"></span>
+        <span class="cloud cloud-b" aria-hidden="true"></span>
+        <span class="cloud cloud-c" aria-hidden="true"></span>
+        <span class="bird bird-a" aria-hidden="true">⌁</span>
+        <span class="bird bird-b" aria-hidden="true">⌁</span>
+        <span class="star star-a" aria-hidden="true">✦</span>
+        <span class="star star-b" aria-hidden="true">✧</span>
+        <div class="clock-pill">
+          <p id="current-time">--:--:--</p>
+        </div>
       </div>
 
-      <div class="current-task-area">
+      <div class="now-task">
         <p id="current-task-label">今やること</p>
         <h2 id="current-task">予定はありません ☁</h2>
         <p id="current-task-time">
@@ -51,37 +52,74 @@
 
     <!-- ToDoの件数 -->
     <section class="summary">
-      <div class="summary-card">
+      <article class="summary-card">
         <span>やること</span>
-        <p><strong id="remaining-count">0</strong> 件</p>
-      </div>
-      <div class="summary-card">
+        <strong id="remaining-count">0</strong>
+        <small>件</small>
+      </article>
+      <article class="summary-card">
         <span>完了した数</span>
-        <p><strong id="completed-count">0</strong> 件</p>
+        <strong id="completed-count">0</strong>
+        <small>件</small>
+      </article>
+    </section>
+
+    <!-- カレンダー -->
+    <section class="panel calendar-panel">
+      <div class="section-heading">
+        <p class="eyebrow">MY SKY CALENDAR</p>
+        <h2>カレンダー</h2>
+        <p>日付を選んで、その日の予定を確認しよう。</p>
       </div>
+
+      <div class="calendar-header">
+        <button type="button" id="prev-month" class="month-button"
+          aria-label="前の月">‹</button>
+        <h3 id="calendar-month"></h3>
+        <button type="button" id="next-month" class="month-button"
+          aria-label="次の月">›</button>
+      </div>
+
+      <div class="weekdays" aria-hidden="true">
+        <span>月</span><span>火</span><span>水</span>
+        <span>木</span><span>金</span><span>土</span><span>日</span>
+      </div>
+
+      <div id="calendar-grid" class="calendar-grid"></div>
+      <p class="calendar-help">● は予定がある日　水色は選択中の日</p>
+      <p id="selected-date-label" class="selected-date-label"></p>
+    </section>
+
+    <!-- 選択した日のスケジュール -->
+    <section class="panel schedule-panel">
+      <div class="section-heading">
+        <p class="eyebrow">DAILY SCHEDULE</p>
+        <h2>今日のスケジュール</h2>
+        <p>カレンダーで選んだ日の予定だよ。</p>
+      </div>
+
+      <div id="schedule-list" class="schedule-list"></div>
+      <p id="schedule-empty" class="empty-message">
+        この日の予定はまだありません ☁
+      </p>
     </section>
 
     <!-- ToDo追加 -->
-    <section class="panel input-card">
+    <section class="panel add-panel">
       <div class="section-heading">
-        <p class="section-caption">ADD YOUR PLAN</p>
-        <h2>新しい予定を追加 ☁</h2>
+        <p class="eyebrow">ADD YOUR PLAN</p>
+        <h2>新しい予定を追加</h2>
       </div>
 
-      <form id="todo-form" class="todo-form">
+      <form id="todo-form">
         <label for="todo-input">やること</label>
-        <input
-          id="todo-input"
-          type="text"
-          maxlength="100"
-          placeholder="例：数学の問題集を進める"
-          required
-        >
+        <input id="todo-input" type="text" maxlength="100"
+          placeholder="例：数学の問題集を進める" required>
 
         <label for="deadline-input">予定日</label>
         <input id="deadline-input" type="date" required>
 
-        <div class="time-fields">
+        <div class="time-row">
           <div>
             <label for="todo-time">開始時間</label>
             <input id="todo-time" type="time">
@@ -92,35 +130,18 @@
           </div>
         </div>
 
-        <button type="submit" class="add-button">
-          ＋ 予定を追加する
-        </button>
+        <button class="add-button" type="submit">＋ 予定を追加する</button>
       </form>
     </section>
 
-    <!-- 今日のスケジュール -->
-    <section class="panel schedule-section">
-      <div class="section-heading">
-        <p class="section-caption">TODAY'S PLAN</p>
-        <h2>今日のスケジュール ☀</h2>
-      </div>
-
-      <div id="schedule-list" class="schedule-list"></div>
-
-      <p id="schedule-empty" class="empty-message">
-        まだ今日の予定はありません ☁
-      </p>
-    </section>
-
     <!-- ToDoリスト -->
-    <section class="panel todo-section">
+    <section class="panel todo-panel">
       <div class="section-heading">
-        <p class="section-caption">MY TO DO LIST</p>
+        <p class="eyebrow">MY TO DO LIST</p>
         <h2>ToDoリスト</h2>
       </div>
 
       <ul id="todo-list" class="todo-list"></ul>
-
       <p id="empty-message" class="empty-message">
         まだToDoはありません。<br>
         新しい予定を追加してみよう！

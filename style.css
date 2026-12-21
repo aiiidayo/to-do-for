@@ -1,175 +1,164 @@
 
 /* =================================
    MY LITTLE SKY PLANNER
-   空をイメージした統一デザイン
 ================================= */
 
 * {
   box-sizing: border-box;
 }
 
-
 body {
   margin: 0;
   padding: 32px 20px 50px;
-  font-family: "Arial", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-family: Arial, "Hiragino Kaku Gothic ProN", sans-serif;
   color: #42647b;
   background: #eaf7fd;
 }
 
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
 
 .app {
   width: 100%;
-  max-width: 970px;
+  max-width: 975px;
   margin: 0 auto;
 }
 
 /* ヘッダー */
 .app-header {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  margin-bottom: 42px;
+  justify-content: space-between;
+  margin-bottom: 35px;
 }
 
-.sub-title,
-.section-caption,
-.sky-caption {
-  margin: 0 0 9px;
-  font-size: 13px;
+.eyebrow {
+  margin: 0 0 8px;
+  color: #7fa9bd;
+  font-size: 12px;
   font-weight: bold;
   letter-spacing: 2px;
-  color: #83a9bd;
 }
 
 h1 {
   margin: 0;
-  color: #6f5b60;
+  color: #42647b;
   font-size: 43px;
 }
 
-h1 span {
-  color: #d69cae;
-}
-
 .header-message {
-  margin: 10px 0 0;
-  color: #a58f91;
-  font-size: 16px;
+  margin: 9px 0 0;
+  color: #7c9bad;
 }
 
-.header-cloud {
-  color: #8fcce8;
+.header-decoration {
+  color: #8dcce8;
   font-size: 65px;
 }
 
 /* 大きな空の時計 */
-.today-panel {
+.sky-panel {
   position: relative;
   overflow: hidden;
   min-height: 485px;
+  margin-bottom: 30px;
   padding: 35px 38px;
-  border-radius: 34px;
+  border-radius: 32px;
   background:
-    radial-gradient(circle at 79% 24%,
-      #ffeaa2 0 55px,
-      rgba(255,234,162,.35) 56px 72px,
-      transparent 73px),
-    radial-gradient(circle at 87% 20%,
+    radial-gradient(circle at 77% 27%,
+      #ffe99f 0 55px,
+      rgba(255,233,159,.25) 56px 75px,
+      transparent 76px),
+    radial-gradient(circle at 86% 20%,
       rgba(255,255,255,.55) 0 100px,
       transparent 101px),
-    linear-gradient(135deg, #a9dcf2 0%, #c6eaf8 55%, #e1f5fb 100%);
-  box-shadow: 0 13px 30px rgba(104, 169, 197, .15);
-  margin-bottom: 32px;
+    linear-gradient(135deg, #a9dcf2, #c6eaf8 60%, #e1f5fb);
+  box-shadow: 0 12px 30px rgba(104,169,197,.15);
 }
 
-.today-panel::before,
-.today-panel::after {
+.sky-panel::after {
   content: "";
   position: absolute;
-  background: rgba(255,255,255,.48);
-  border-radius: 100px;
-  pointer-events: none;
-}
-
-.today-panel::before {
-  width: 240px;
+  width: 260px;
   height: 75px;
   right: -35px;
-  bottom: 15px;
+  bottom: 8px;
+  border-radius: 100px;
+  background: rgba(255,255,255,.48);
 }
 
-.today-panel::after {
-  width: 170px;
-  height: 65px;
-  right: 120px;
-  bottom: -28px;
-}
-
-.today-panel-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
+.sky-top {
   position: relative;
   z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .sky-caption {
-  color: #6c9cb2;
   margin: 0;
+  color: #6b9bb1;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
 }
 
 .current-date {
-  color: #52778c;
-  font-size: 15px;
   margin: 0;
+  color: #52778c;
+  font-size: 14px;
 }
 
-/* 時計 */
-.sky-clock-wrap {
+/* 時計のまわり */
+.clock-scene {
   position: relative;
   width: min(450px, 100%);
   margin: 55px auto 62px;
-  padding: 22px 10px;
-  text-align: center;
-  border-radius: 100px;
-  background: rgba(255,255,255,.63);
-  border: 1px solid rgba(255,255,255,.65);
-  box-shadow: 0 8px 20px rgba(93, 155, 183, .08);
   z-index: 1;
 }
 
-.current-time {
+.clock-pill {
   position: relative;
   z-index: 2;
+  padding: 20px 8px;
+  border: 1px solid rgba(255,255,255,.7);
+  border-radius: 100px;
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 8px 20px rgba(93,155,183,.08);
+  text-align: center;
+}
+
+.clock-pill p {
   margin: 0;
   color: #286387;
-  font-size: clamp(43px, 7vw, 74px);
+  font-size: clamp(42px, 7vw, 72px);
   font-weight: 800;
-  letter-spacing: 3px;
+  letter-spacing: 2px;
   font-variant-numeric: tabular-nums;
 }
 
-/* 太陽 */
 .sun {
   position: absolute;
+  top: -72px;
+  right: -55px;
   width: 110px;
   height: 110px;
-  top: -85px;
-  right: -85px;
   border-radius: 50%;
   background: #ffe99b;
-  box-shadow: 0 0 0 18px rgba(255,238,176,.2);
 }
 
-/* 雲 */
 .cloud {
   position: absolute;
+  width: 85px;
   height: 25px;
-  width: 90px;
-  background: rgba(255,255,255,.85);
   border-radius: 30px;
+  background: rgba(255,255,255,.9);
 }
 
 .cloud::before,
@@ -177,136 +166,142 @@ h1 span {
   content: "";
   position: absolute;
   bottom: 8px;
-  background: inherit;
   border-radius: 50%;
+  background: inherit;
 }
 
 .cloud::before {
-  left: 16px;
-  width: 35px;
-  height: 35px;
+  left: 13px;
+  width: 34px;
+  height: 34px;
 }
 
 .cloud::after {
   right: 12px;
-  width: 29px;
-  height: 29px;
+  width: 28px;
+  height: 28px;
 }
 
-.cloud-one {
+.cloud-a {
   top: -18px;
-  left: -170px;
+  left: -165px;
 }
 
-.cloud-two {
-  right: -190px;
-  top: 105px;
-  transform: scale(1.25);
+.cloud-b {
+  top: 95px;
+  right: -175px;
+  transform: scale(1.2);
 }
 
-.cloud-three {
-  left: 48%;
-  bottom: -160px;
-  transform: scale(1.5);
+.cloud-c {
+  bottom: -140px;
+  left: 40%;
+  transform: scale(1.3);
 }
 
-.bird,
-.star {
+.bird, .star {
   position: absolute;
-  color: #6598b0;
-  font-size: 26px;
+  z-index: 2;
 }
 
-.bird-one {
-  top: -30px;
+.bird {
+  color: #6799b0;
+  font-size: 25px;
+}
+
+.bird-a {
+  top: -28px;
   left: 10%;
-  transform: rotate(10deg);
 }
 
-.bird-two {
-  top: 5px;
+.bird-b {
+  top: 8px;
   right: 5%;
-  transform: rotate(10deg);
 }
 
-.star-one {
-  top: -24px;
+.star {
+  color: #fff2b4;
+  font-size: 23px;
+}
+
+.star-a {
+  top: -25px;
   left: -65px;
-  color: #fff2b4;
 }
 
-.star-two {
-  right: -100px;
+.star-b {
+  right: -80px;
   bottom: 5px;
-  color: #fff2b4;
 }
 
 /* 今やること */
-.current-task-area {
+.now-task {
   position: relative;
   z-index: 2;
 }
 
-.current-task-area > p:first-child {
+.now-task > p:first-child {
   margin: 0 0 10px;
   color: #60899e;
   font-size: 17px;
   font-weight: bold;
 }
 
-.current-task-area h2 {
+.now-task h2 {
   margin: 0;
   color: #315f7a;
-  font-size: clamp(24px, 4vw, 37px);
+  font-size: clamp(24px, 4vw, 36px);
   overflow-wrap: anywhere;
 }
 
 #current-task-time {
-  margin: 13px 0 0;
+  margin: 12px 0 0;
   color: #668ba0;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
-/* 件数カード */
+/* 件数 */
 .summary {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 18px;
   margin-bottom: 25px;
 }
 
 .summary-card {
-  padding: 22px 25px;
-  background: rgba(255,255,255,.94);
-  border: 1px solid #e0f0f7;
-  border-radius: 23px;
-  box-shadow: 0 5px 17px rgba(100, 160, 190, .08);
+  padding: 20px 24px;
+  border: 1px solid #dceef6;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 5px 17px rgba(100,160,190,.08);
 }
 
 .summary-card span {
-  color: #87a8b9;
+  display: block;
+  color: #82a3b4;
   font-size: 14px;
 }
 
-.summary-card p {
-  margin: 9px 0 0;
+.summary-card strong {
+  display: inline-block;
+  margin-top: 7px;
   color: #579fc5;
-  font-size: 18px;
+  font-size: 31px;
 }
 
-.summary-card strong {
-  font-size: 31px;
+.summary-card small {
+  color: #82a3b4;
 }
 
 /* 共通カード */
 .panel {
   margin-bottom: 25px;
-  padding: 28px;
-  border: 1px solid #e1f0f7;
-  border-radius: 25px;
-  background: rgba(255,255,255,.95);
-  box-shadow: 0 6px 20px rgba(100, 160, 190, .08);
+  padding: 27px;
+  border: 1px solid #dceef6;
+  border-radius: 24px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 6px 20px rgba(100,160,190,.08);
 }
 
 .section-heading {
@@ -319,99 +314,144 @@ h1 span {
   font-size: 23px;
 }
 
-.section-caption {
-  margin-bottom: 6px;
-  font-size: 11px;
+.section-heading > p:last-child:not(.eyebrow) {
+  margin: 8px 0 0;
+  color: #8aa8b8;
+  font-size: 13px;
 }
 
-/* 入力フォーム */
-.todo-form label {
-  display: block;
-  margin: 15px 0 7px;
-  color: #63889e;
-  font-size: 14px;
-  font-weight: bold;
+/* カレンダー */
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0 20px;
 }
 
-.todo-form input {
-  width: 100%;
-  padding: 14px;
-  border: 1px solid #d5eaf4;
-  border-radius: 12px;
-  outline: none;
-  background: #f6fbfe;
-  color: #42647b;
-  font-family: inherit;
-  font-size: 15px;
+.calendar-header h3 {
+  margin: 0;
+  color: #416c85;
+  font-size: 21px;
 }
 
-.todo-form input:focus {
-  border-color: #7ec3e3;
-  box-shadow: 0 0 0 3px rgba(126,195,227,.13);
+.month-button {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: #e5f5fc;
+  color: #559fc5;
+  font-size: 27px;
 }
 
-.todo-form input::placeholder {
-  color: #a8c0cd;
+.month-button:hover {
+  background: #ccebf8;
 }
 
-.time-fields {
+.weekdays,
+.calendar-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 15px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 7px;
+  text-align: center;
 }
 
-/* ボタン */
-button {
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
-  transition: .2s;
-}
-
-.add-button {
-  width: 100%;
-  margin-top: 22px;
-  padding: 15px;
-  border-radius: 13px;
-  color: white;
-  background: linear-gradient(135deg, #8bcbe9, #5ca8d0);
-  font-size: 15px;
+.weekdays {
+  margin-bottom: 10px;
+  color: #7c9eaf;
+  font-size: 13px;
   font-weight: bold;
-  box-shadow: 0 5px 12px rgba(91,168,208,.16);
 }
 
-.add-button:hover {
-  filter: brightness(.96);
-  transform: translateY(-1px);
+.calendar-grid {
+  grid-auto-rows: minmax(48px, auto);
 }
 
-/* 今日のスケジュール */
+.calendar-day {
+  position: relative;
+  min-width: 0;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  background: #f3faff;
+  color: #42647b;
+  font-size: 14px;
+}
+
+.calendar-day:hover {
+  background: #dff2fb;
+}
+
+.calendar-day.other-month {
+  color: #bdcdd5;
+  background: #fafcfd;
+}
+
+.calendar-day.today {
+  border-color: #80c5e5;
+  font-weight: bold;
+}
+
+.calendar-day.selected {
+  background: #82c6e5;
+  color: white;
+  font-weight: bold;
+}
+
+.calendar-day.has-plan::after {
+  content: "";
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #e6b96f;
+  transform: translateX(-50%);
+}
+
+.calendar-day.selected.has-plan::after {
+  background: white;
+}
+
+.calendar-help {
+  margin: 15px 0 8px;
+  color: #91aebb;
+  font-size: 12px;
+}
+
+.selected-date-label {
+  margin: 0;
+  color: #579fc5;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+/* スケジュール */
 .schedule-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .schedule-item {
   display: grid;
-  grid-template-columns: 115px minmax(0, 1fr);
-  gap: 15px;
+  grid-template-columns: 125px minmax(0, 1fr);
+  gap: 14px;
   align-items: center;
-  padding: 16px;
-  border-radius: 16px;
-  background: linear-gradient(110deg, #edf8fd, #f9fcff);
+  padding: 15px;
   border: 1px solid #e0f0f7;
+  border-radius: 15px;
+  background: linear-gradient(110deg, #edf8fd, #f9fcff);
 }
 
 .schedule-time {
   color: #559dc2;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: bold;
 }
 
 .schedule-name {
   color: #42647b;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
   overflow-wrap: anywhere;
 }
@@ -429,7 +469,59 @@ button {
   text-decoration: line-through;
 }
 
-/* ToDo一覧 */
+/* フォーム */
+#todo-form label {
+  display: block;
+  margin: 14px 0 7px;
+  color: #63889e;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#todo-form input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d5eaf4;
+  border-radius: 11px;
+  outline: none;
+  background: #f6fbfe;
+  color: #42647b;
+  font-size: 14px;
+}
+
+#todo-form input:focus {
+  border-color: #79c2e5;
+  box-shadow: 0 0 0 3px rgba(126,195,227,.13);
+}
+
+#todo-form input::placeholder {
+  color: #a5c2d1;
+}
+
+.time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.add-button {
+  width: 100%;
+  margin-top: 21px;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #8ccdec, #5ba8d0);
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(91,168,208,.18);
+}
+
+.add-button:hover {
+  filter: brightness(.96);
+  transform: translateY(-1px);
+}
+
+/* ToDoリスト */
 .todo-list {
   list-style: none;
   padding: 0;
@@ -440,30 +532,30 @@ button {
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 12px;
-  padding: 16px;
-  border-radius: 16px;
-  background: #f3faff;
+  gap: 11px;
+  margin-bottom: 11px;
+  padding: 15px;
   border: 1px solid #e0f0f7;
+  border-radius: 15px;
+  background: #f3faff;
 }
 
 .todo-item input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  accent-color: #65afd4;
+  accent-color: #65b4da;
   cursor: pointer;
 }
 
 .todo-text {
   color: #42647b;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: bold;
   overflow-wrap: anywhere;
 }
 
 .completed .todo-text {
-  color: #9bb3c0;
+  color: #a4bdca;
   text-decoration: line-through;
 }
 
@@ -475,49 +567,54 @@ button {
 }
 
 .deadline.today {
-  color: #d49a50;
+  color: #d59b4e;
   font-weight: bold;
 }
 
 .deadline.overdue {
-  color: #cf7777;
+  color: #d87979;
   font-weight: bold;
 }
 
 .delete-button {
   padding: 8px 12px;
+  border: 0;
   border-radius: 9px;
-  background: #e2f1f8;
-  color: #578eaa;
+  background: #e5f3fa;
+  color: #548eae;
   font-size: 12px;
 }
 
 .delete-button:hover {
-  background: #cde7f3;
+  background: #cde9f6;
 }
 
 .empty-message {
-  padding: 25px 12px;
   margin: 0;
-  border-radius: 15px;
+  padding: 23px 12px;
+  border-radius: 14px;
   background: #f5fbfe;
   color: #89a9b9;
-  font-size: 14px;
+  font-size: 13px;
   text-align: center;
   line-height: 1.9;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 /* フッター */
 footer {
-  margin-top: 35px;
-  color: #91aebb;
+  margin-top: 32px;
+  color: #8eacbd;
   text-align: center;
   font-size: 12px;
   line-height: 1.8;
 }
 
 footer p:first-child {
-  color: #68a9c9;
+  color: #6baed0;
   font-weight: bold;
 }
 
@@ -532,41 +629,44 @@ footer p:first-child {
   }
 
   h1 {
-    font-size: 32px;
+    font-size: 34px;
   }
 
-  .header-cloud {
-    font-size: 45px;
+  .header-decoration {
+    font-size: 48px;
   }
 
-  .today-panel {
-    min-height: 410px;
-    padding: 22px 18px;
+  .sky-panel {
+    min-height: 420px;
+    padding: 23px 18px;
     border-radius: 25px;
   }
 
-  .today-panel-top {
+  .sky-top {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
   }
 
-  .sky-clock-wrap {
-    margin: 65px auto 55px;
-    padding: 18px 5px;
+  .clock-scene {
+    margin: 65px auto 58px;
   }
 
-  .current-time {
+  .clock-pill {
+    padding: 17px 5px;
+  }
+
+  .clock-pill p {
     font-size: clamp(36px, 10vw, 53px);
     letter-spacing: 1px;
   }
 
-  .cloud-one {
-    left: -35px;
+  .cloud-a {
+    left: -30px;
   }
 
-  .cloud-two {
-    right: -45px;
+  .cloud-b {
+    right: -35px;
   }
 
   .summary {
@@ -574,7 +674,7 @@ footer p:first-child {
   }
 
   .summary-card {
-    padding: 16px;
+    padding: 15px;
   }
 
   .panel {
@@ -582,9 +682,17 @@ footer p:first-child {
     border-radius: 20px;
   }
 
-  .time-fields {
-    grid-template-columns: 1fr;
-    gap: 0;
+  .weekdays,
+  .calendar-grid {
+    gap: 4px;
+  }
+
+  .calendar-grid {
+    grid-auto-rows: minmax(41px, auto);
+  }
+
+  .calendar-day {
+    border-radius: 10px;
   }
 
   .schedule-item {
@@ -592,8 +700,8 @@ footer p:first-child {
     gap: 6px;
   }
 
-  .todo-item {
-    padding: 12px;
-    gap: 8px;
+  .time-row {
+    grid-template-columns: 1fr;
+    gap: 0;
   }
 }
